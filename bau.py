@@ -21,6 +21,7 @@ def seite(pfad, lang, titel, inhalt):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="U1C7p6n4j1sWjfHhn3EOZlbZGuWYdE9bL_N-Xs4bCSU">
 <title>{titel} · SeeeK-Automation</title>
 <link rel="stylesheet" href="{tiefe}style.css">
 </head>
