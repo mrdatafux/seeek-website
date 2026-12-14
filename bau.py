@@ -122,7 +122,7 @@ Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/githu
 
 <h2>5. Kontakt per E-Mail</h2>
 <p>Wenn Sie uns schreiben, etwa mit Rückmeldungen zum Spiel, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt nur, um Ihre Anfrage zu beantworten
-(Art. 6 Abs. 1 lit. b bzw. f DSGVO). Wir löschen die Daten, wenn die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+(Art. 6 Abs. 1 lit. b bzw. f DSGVO). Das gilt auch für den Menüpunkt „Fehler melden“ in der App: Er öffnet Ihr Mailprogramm mit einer vorbereiteten Nachricht (Spielversion, Android-Version, Gerätemodell, Spielstand-Übersicht), die Sie vor dem Absenden ansehen und ändern können; die App selbst sendet nichts. Wir löschen die Daten, wenn die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
 <h2>6. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18),
@@ -164,7 +164,7 @@ See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-gene
 
 <h2>5. Contact by email</h2>
 <p>If you write to us, for example with feedback on the game, we process your email address and the content only to answer your request
-(Art. 6(1)(b) or (f) GDPR). We delete the data once the request is settled, unless statutory retention periods apply.</p>
+(Art. 6(1)(b) or (f) GDPR). This also applies to the “Report a bug” menu item in the app: it opens your email app with a prepared message (game version, Android version, device model, game progress summary) that you can review and edit before sending; the app itself sends nothing. We delete the data once the request is settled, unless statutory retention periods apply.</p>
 
 <h2>6. Your rights</h2>
 <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18),
