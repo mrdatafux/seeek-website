@@ -1,0 +1,11 @@
+/* Schlichtes Stylesheet für seeek-automation.de: keine externen Schriften, keine Skripte, keine Cookies. */
+body { margin: 0; background: #f3ead6; color: #2b2116; font: 17px/1.6 Georgia, "Times New Roman", serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+header, footer { background: #3b2a1a; color: #f3ead6; }
+header div, footer div { max-width: 760px; margin: 0 auto; padding: 14px 20px; }
+header a, footer a { color: #f3ead6; }
+a { color: #7a3b12; }
+h1, h2, h3 { line-height: 1.25; }
+.platzhalter { background: #ffe08a; padding: 0 4px; }
+nav a { margin-right: 14px; }
+small { color: #5a4a38; }
