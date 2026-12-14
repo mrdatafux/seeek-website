@@ -45,7 +45,7 @@ seite("index.html", "de", "Start", f'''
 <p>Eine rundenbasierte Handelssimulation zur Zeit der Hanse für Android: Waren günstig kaufen,
 mit der Kogge über Nord- und Ostsee bringen, teurer verkaufen und das Familienhaus in Lübeck wieder groß machen.</p>
 <p><small>Das Spiel befindet sich in der Entwicklung. Der Link zu Google Play folgt.</small></p>
-<p>Kontakt: <a href="mailto:develpoment@data-fux.de">develpoment@data-fux.de</a></p>
+<p>Kontakt: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 seite("en/index.html", "en", "Home", f'''
 <h1>SeeeK-Automation</h1>
@@ -54,7 +54,7 @@ seite("en/index.html", "en", "Home", f'''
 <p>A turn-based trading game set in the age of the Hanseatic League, for Android: buy goods cheaply,
 ship them across the North Sea and the Baltic in your cog, sell at a profit and restore your family's house in Lübeck.</p>
 <p><small>The game is in development. A Google Play link will follow.</small></p>
-<p>Contact: <a href="mailto:develpoment@data-fux.de">develpoment@data-fux.de</a></p>
+<p>Contact: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 
 # ---------- Impressum ----------
@@ -64,7 +64,7 @@ IMP_DE = f'''
 <p>{FIRMA}<br>{ADR}</p>
 <p><strong>Vertreten durch den Geschäftsführer:</strong> Enrico Neubauer</p>
 <p><strong>Kontakt</strong><br>
-E-Mail: develpoment@data-fux.de<br>
+E-Mail: development@data-fux.de<br>
 Telefon: 0172 4930684</p>
 <p><strong>Registereintrag</strong><br>
 Registergericht: Amtsgericht Schwerin<br>
@@ -80,7 +80,7 @@ seite("en/legal-notice.html", "en", "Legal notice", f'''
 <p>{FIRMA}<br>{ADR.replace("Deutschland","Germany")}</p>
 <p><strong>Represented by the managing director:</strong> Enrico Neubauer</p>
 <p><strong>Contact</strong><br>
-Email: develpoment@data-fux.de<br>
+Email: development@data-fux.de<br>
 Phone: +49 172 4930684</p>
 <p><strong>Commercial register</strong><br>
 Register court: Amtsgericht Schwerin (Germany)<br>
@@ -97,7 +97,7 @@ DS_DE = f'''
 <p><small>Stand: {STAND}. Gilt für die Website app.seeek-automation.de und die Android-App „Kogge &amp; Kontor“.</small></p>
 
 <h2>1. Verantwortlicher</h2>
-<p>{FIRMA}<br>{ADR}<br>E-Mail: develpoment@data-fux.de</p>
+<p>{FIRMA}<br>{ADR}<br>E-Mail: development@data-fux.de</p>
 
 <h2>2. Die App „Kogge &amp; Kontor“</h2>
 <p><strong>Die App erhebt keine personenbezogenen Daten.</strong> Sie hat keine Internet-Berechtigung, enthält keine Werbung,
@@ -139,7 +139,7 @@ DS_EN = f'''
 <p><small>Last updated: 14 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
 
 <h2>1. Controller</h2>
-<p>{FIRMA}<br>{ADR.replace("Deutschland","Germany")}<br>Email: develpoment@data-fux.de</p>
+<p>{FIRMA}<br>{ADR.replace("Deutschland","Germany")}<br>Email: development@data-fux.de</p>
 
 <h2>2. The app “Kogge &amp; Kontor”</h2>
 <p><strong>The app does not collect any personal data.</strong> It has no internet permission, contains no ads,
