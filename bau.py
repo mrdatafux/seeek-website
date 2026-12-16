@@ -46,7 +46,7 @@ seite("index.html", "de", "Start", f'''
 <p>Eine rundenbasierte Handelssimulation zur Zeit der Hanse für Android: Waren günstig kaufen,
 mit der Kogge über Nord- und Ostsee bringen, teurer verkaufen und das Familienhaus in Lübeck wieder groß machen.</p>
 <p><small>Das Spiel befindet sich in der Entwicklung. Der Link zu Google Play folgt.</small></p>
-<p>Community: Neuigkeiten, Fragen und Ideen auf unserem <a href="https://discord.gg/6nERVfxrF">Discord-Server</a>.</p>
+<p>Community: Neuigkeiten, Fragen und Ideen auf unserem <a href="https://discord.gg/s8jj3GUyj5">Discord-Server</a>.</p>
 <p>Kontakt: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 seite("en/index.html", "en", "Home", f'''
@@ -56,7 +56,7 @@ seite("en/index.html", "en", "Home", f'''
 <p>A turn-based trading game set in the age of the Hanseatic League, for Android: buy goods cheaply,
 ship them across the North Sea and the Baltic in your cog, sell at a profit and restore your family's house in Lübeck.</p>
 <p><small>The game is in development. A Google Play link will follow.</small></p>
-<p>Community: news, questions and ideas on our <a href="https://discord.gg/6nERVfxrF">Discord server</a>.</p>
+<p>Community: news, questions and ideas on our <a href="https://discord.gg/s8jj3GUyj5">Discord server</a>.</p>
 <p>Contact: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 
