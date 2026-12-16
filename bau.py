@@ -5,7 +5,7 @@ P = lambda t: f'<span class="platzhalter">[{t}]</span>'
 
 FIRMA = "SeeeK-Automation UG (haftungsbeschränkt)"
 ADR = "Poeler Str. 41<br>23970 Wismar<br>Deutschland"
-STAND = "14. Dezember 2026"
+STAND = "16. Dezember 2026"
 
 def seite(pfad, lang, titel, inhalt):
     """Schreibt eine HTML-Seite mit Kopf, Navigation und Fuß in der jeweiligen Sprache."""
@@ -46,6 +46,7 @@ seite("index.html", "de", "Start", f'''
 <p>Eine rundenbasierte Handelssimulation zur Zeit der Hanse für Android: Waren günstig kaufen,
 mit der Kogge über Nord- und Ostsee bringen, teurer verkaufen und das Familienhaus in Lübeck wieder groß machen.</p>
 <p><small>Das Spiel befindet sich in der Entwicklung. Der Link zu Google Play folgt.</small></p>
+<p>Community: Neuigkeiten, Fragen und Ideen auf unserem <a href="https://discord.gg/s8jj3GUyj5">Discord-Server</a>.</p>
 <p>Kontakt: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 seite("en/index.html", "en", "Home", f'''
@@ -55,6 +56,7 @@ seite("en/index.html", "en", "Home", f'''
 <p>A turn-based trading game set in the age of the Hanseatic League, for Android: buy goods cheaply,
 ship them across the North Sea and the Baltic in your cog, sell at a profit and restore your family's house in Lübeck.</p>
 <p><small>The game is in development. A Google Play link will follow.</small></p>
+<p>Community: news, questions and ideas on our <a href="https://discord.gg/s8jj3GUyj5">Discord server</a>.</p>
 <p>Contact: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 
@@ -124,20 +126,26 @@ Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/githu
 <p>Wenn Sie uns schreiben, etwa mit Rückmeldungen zum Spiel, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt nur, um Ihre Anfrage zu beantworten
 (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Das gilt auch für den Menüpunkt „Fehler melden“ in der App: Er öffnet Ihr Mailprogramm mit einer vorbereiteten Nachricht (Spielversion, Android-Version, Gerätemodell, Spielstand-Übersicht), die Sie vor dem Absenden ansehen und ändern können; die App selbst sendet nichts. Wir löschen die Daten, wenn die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
-<h2>6. Ihre Rechte</h2>
+<h2>6. Discord-Server</h2>
+<p>Wir betreiben einen Discord-Server zum Spiel. Der Link auf dieser Website ist ein einfacher Link; Discord wird erst aufgerufen, wenn Sie ihn anklicken.
+Wenn Sie dem Server beitreten, verarbeitet die Discord Inc. Ihre Daten nach ihrer eigenen <a href="https://discord.com/privacy">Datenschutzerklärung</a>.
+Wir sehen dort Ihren Benutzernamen, Ihr Profilbild und Ihre Nachrichten im Server und nutzen sie nur für den Austausch über das Spiel,
+etwa um Fehlermeldungen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an Kontakt mit den Spielern). Nachrichten können Sie selbst löschen.</p>
+
+<h2>7. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18),
 Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21).
 Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der Behörde Ihres Wohnorts
 oder der für unseren Sitz zuständigen Behörde.</p>
 
-<h2>7. Änderungen</h2>
+<h2>8. Änderungen</h2>
 <p>Sollte die App künftig Werbung oder Käufe innerhalb der App enthalten, passen wir diese Erklärung vor dem entsprechenden Update an.</p>
 '''
 seite("datenschutz.html", "de", "Datenschutz", DS_DE)
 
 DS_EN = f'''
 <h1>Privacy policy</h1>
-<p><small>Last updated: 14 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
+<p><small>Last updated: 16 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
 
 <h2>1. Controller</h2>
 <p>{FIRMA}<br>{ADR.replace("Deutschland","Germany")}<br>Email: development@data-fux.de</p>
@@ -166,13 +174,19 @@ See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-gene
 <p>If you write to us, for example with feedback on the game, we process your email address and the content only to answer your request
 (Art. 6(1)(b) or (f) GDPR). This also applies to the “Report a bug” menu item in the app: it opens your email app with a prepared message (game version, Android version, device model, game progress summary) that you can review and edit before sending; the app itself sends nothing. We delete the data once the request is settled, unless statutory retention periods apply.</p>
 
-<h2>6. Your rights</h2>
+<h2>6. Discord server</h2>
+<p>We run a Discord server for the game. The link on this website is a plain link; Discord is only contacted when you click it.
+If you join the server, Discord Inc. processes your data under its own <a href="https://discord.com/privacy">privacy policy</a>.
+There we see your username, profile picture and your messages on the server, and use them only to talk about the game,
+for example to answer bug reports (Art. 6(1)(f) GDPR, legitimate interest in contact with players). You can delete your messages yourself.</p>
+
+<h2>7. Your rights</h2>
 <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18),
 data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21).
 You may also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example in your place of residence
 or the authority responsible for our registered office.</p>
 
-<h2>7. Changes</h2>
+<h2>8. Changes</h2>
 <p>If the app includes ads or in-app purchases in the future, we will update this policy before releasing that update.</p>
 <p><small>The German version is legally binding.</small></p>
 '''
