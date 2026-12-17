@@ -11,10 +11,10 @@ def seite(pfad, lang, titel, inhalt):
     """Schreibt eine HTML-Seite mit Kopf, Navigation und Fuß in der jeweiligen Sprache."""
     tiefe = "../" if pfad.startswith("en/") else ""
     if lang == "de":
-        nav = f'<a href="{tiefe}index.html">Start</a><a href="{tiefe}impressum.html">Impressum</a><a href="{tiefe}datenschutz.html">Datenschutz</a><a href="{tiefe}en/index.html">English</a>'
+        nav = f'<a href="{tiefe}index.html">Start</a><a href="{tiefe}presse.html">Presse</a><a href="{tiefe}impressum.html">Impressum</a><a href="{tiefe}datenschutz.html">Datenschutz</a><a href="{tiefe}en/index.html">English</a>'
         fuss = f'<a href="{tiefe}impressum.html">Impressum</a> · <a href="{tiefe}datenschutz.html">Datenschutz</a>'
     else:
-        nav = f'<a href="{tiefe}en/index.html">Home</a><a href="{tiefe}en/legal-notice.html">Legal notice</a><a href="{tiefe}en/privacy.html">Privacy</a><a href="{tiefe}index.html">Deutsch</a>'
+        nav = f'<a href="{tiefe}en/index.html">Home</a><a href="{tiefe}en/press.html">Press</a><a href="{tiefe}en/legal-notice.html">Legal notice</a><a href="{tiefe}en/privacy.html">Privacy</a><a href="{tiefe}index.html">Deutsch</a>'
         fuss = f'<a href="{tiefe}en/legal-notice.html">Legal notice</a> · <a href="{tiefe}en/privacy.html">Privacy</a>'
     html = f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -38,26 +38,52 @@ def seite(pfad, lang, titel, inhalt):
     os.makedirs(os.path.dirname(ziel) or ZIEL, exist_ok=True)
     open(ziel, "w", encoding="utf-8").write(html)
 
+
+def galerie(sp, tiefe, alts):
+    """Reihe kleiner Spielbilder (keine Skripte)."""
+    return '<div class="galerie">' + ''.join(f'<img src="{tiefe}bilder/spiel_{sp}_{i}.jpg" width="180" height="390" alt="{a}" loading="lazy">' for i, a in enumerate(alts, 1)) + '</div>'
+
+de_alts = ['Karte von Nord- und Ostsee', 'Markt in Lübeck', 'Wismar tritt der Hanse bei', 'Angebot des Rivalen', 'Briefe im Kontor', 'Zwei Koggen auf See']
+en_alts = ['Map of the North Sea and the Baltic', 'Market in Lübeck', 'Wismar joins the Hanse', 'An offer from the rival', 'Letters in the counting house', 'Two cogs at sea']
+
 # ---------- Startseite ----------
 seite("index.html", "de", "Start", f'''
-<h1>SeeeK-Automation</h1>
-<p>{FIRMA}</p>
-<h2>Kogge &amp; Kontor</h2>
-<p>Eine rundenbasierte Handelssimulation zur Zeit der Hanse für Android: Waren günstig kaufen,
-mit der Kogge über Nord- und Ostsee bringen, teurer verkaufen und das Familienhaus in Lübeck wieder groß machen.</p>
-<p><small>Das Spiel befindet sich in der Entwicklung. Der Link zu Google Play folgt.</small></p>
-<p>Community: Neuigkeiten, Fragen und Ideen auf unserem <a href="https://discord.gg/s8jj3GUyj5">Discord-Server</a>.</p>
-<p>Kontakt: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
+<h1>Kogge &amp; Kontor</h1>
+<p><img src="bilder/titelbild_de.jpg" width="1024" height="500" alt="Kogge &amp; Kontor – Handelssimulation zur Zeit der Hanse" class="breit"></p>
+<p>Lübeck, im Frühjahr 1241. Der Vater ist auf See geblieben, das Handelshaus der Familie steckt tief in Schulden beim Rat.
+Mit einer alten Kogge und 1.000 Mark kaufst du Waren dort, wo sie günstig sind, segelst über Ostsee und Nordsee und verkaufst sie dort, wo man sie braucht.</p>
+<ul>
+<li>Lebendige Märkte mit zehn Waren, jede Stadt mit eigenen Preisen</li>
+<li>Die Hanse wächst mit dir: Städte treten bei, wenn du ihnen lieferst</li>
+<li>Eine Geschichte in Briefen, ein Rivale und schwierige Entscheidungen</li>
+<li>Stürme, Seeräuber, Winter, eine Flotte und Generationen</li>
+<li>Offline, ohne Spielwährung, ohne Lootboxen; Werbung nur, wenn du einen Bonus willst</li>
+</ul>
+<div class="galerie"><img src="bilder/spiel_de_1.jpg" width="180" height="390" alt="Karte von Nord- und Ostsee" loading="lazy"><img src="bilder/spiel_de_2.jpg" width="180" height="390" alt="Markt in Lübeck" loading="lazy"><img src="bilder/spiel_de_3.jpg" width="180" height="390" alt="Wismar tritt der Hanse bei" loading="lazy"><img src="bilder/spiel_de_4.jpg" width="180" height="390" alt="Angebot des Rivalen" loading="lazy"><img src="bilder/spiel_de_5.jpg" width="180" height="390" alt="Briefe im Kontor" loading="lazy"><img src="bilder/spiel_de_6.jpg" width="180" height="390" alt="Zwei Koggen auf See" loading="lazy"></div>
+<p>Für Android, auf Deutsch und Englisch. <small>Das Spiel befindet sich in der Entwicklung. Der Link zu Google Play folgt.</small></p>
+<p>Community: Neuigkeiten, Fragen und Ideen auf unserem <a href="https://discord.gg/s8jj3GUyj5">Discord-Server</a>.<br>
+Presse und Videos: <a href="presse.html">Pressemappe</a>.</p>
+<h2>Über uns</h2>
+<p>{FIRMA}, Wismar. Kontakt: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 seite("en/index.html", "en", "Home", f'''
-<h1>SeeeK-Automation</h1>
-<p>{FIRMA}</p>
-<h2>Kogge &amp; Kontor</h2>
-<p>A turn-based trading game set in the age of the Hanseatic League, for Android: buy goods cheaply,
-ship them across the North Sea and the Baltic in your cog, sell at a profit and restore your family's house in Lübeck.</p>
-<p><small>The game is in development. A Google Play link will follow.</small></p>
-<p>Community: news, questions and ideas on our <a href="https://discord.gg/s8jj3GUyj5">Discord server</a>.</p>
-<p>Contact: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
+<h1>Kogge &amp; Kontor</h1>
+<p><img src="../bilder/titelbild_en.jpg" width="1024" height="500" alt="Kogge &amp; Kontor – a trading sim in the age of the Hanse" class="breit"></p>
+<p>Lübeck, spring 1241. Your father was lost at sea, and the family trading house owes the city council a fortune.
+With an old cog and 1,000 marks you buy goods where they are cheap, sail the Baltic and the North Sea, and sell where they are needed.</p>
+<ul>
+<li>Living markets with ten goods, every city with its own prices</li>
+<li>The Hanse grows with you: cities join the league when you deliver</li>
+<li>A story told in letters, a rival and hard choices</li>
+<li>Storms, pirates, winter, a fleet and generations</li>
+<li>Offline, no premium currency, no loot boxes; ads only when you choose a bonus</li>
+</ul>
+<div class="galerie"><img src="../bilder/spiel_en_1.jpg" width="180" height="390" alt="Map of the North Sea and the Baltic" loading="lazy"><img src="../bilder/spiel_en_2.jpg" width="180" height="390" alt="Market in Lübeck" loading="lazy"><img src="../bilder/spiel_en_3.jpg" width="180" height="390" alt="Wismar joins the Hanse" loading="lazy"><img src="../bilder/spiel_en_4.jpg" width="180" height="390" alt="An offer from the rival" loading="lazy"><img src="../bilder/spiel_en_5.jpg" width="180" height="390" alt="Letters in the counting house" loading="lazy"><img src="../bilder/spiel_en_6.jpg" width="180" height="390" alt="Two cogs at sea" loading="lazy"></div>
+<p>For Android, in English and German. <small>The game is in development. A Google Play link will follow.</small></p>
+<p>Community: news, questions and ideas on our <a href="https://discord.gg/s8jj3GUyj5">Discord server</a>.<br>
+Press and creators: <a href="press.html">press kit</a>.</p>
+<h2>About us</h2>
+<p>{FIRMA}, Wismar, Germany. Contact: <a href="mailto:development@data-fux.de">development@data-fux.de</a></p>
 ''')
 
 # ---------- Impressum ----------
@@ -191,4 +217,54 @@ or the authority responsible for our registered office.</p>
 <p><small>The German version is legally binding.</small></p>
 '''
 seite("en/privacy.html", "en", "Privacy policy", DS_EN)
+
+# ---------- Presse ----------
+seite("presse.html", "de", "Presse", f'''
+<h1>Pressemappe: Kogge &amp; Kontor</h1>
+<table class="fakten">
+<tr><th>Spiel</th><td>Kogge &amp; Kontor</td></tr>
+<tr><th>Art</th><td>Rundenbasierte Handelssimulation zur Zeit der Hanse</td></tr>
+<tr><th>Plattform</th><td>Android (Google Play)</td></tr>
+<tr><th>Sprachen</th><td>Deutsch, Englisch</td></tr>
+<tr><th>Preis</th><td>Kostenlos spielbar (Epoche 1); Vollversion als einmaliger Kauf</td></tr>
+<tr><th>Erscheinen</th><td>in Entwicklung, geschlossener Test Anfang 2027</td></tr>
+<tr><th>Entwickler</th><td>{FIRMA}, Wismar</td></tr>
+</table>
+<h2>Kurz</h2>
+<p>Kogge &amp; Kontor ist eine Handelssimulation für das Handy: Waren günstig kaufen, mit der Kogge über Nord- und Ostsee bringen,
+teurer verkaufen und ein verschuldetes Lübecker Handelshaus über Generationen groß machen. Das Spiel läuft offline,
+kommt ohne Spielwährung und Lootboxen aus und erzählt seine Geschichte in Briefen.</p>
+<h2>Bilder</h2>
+<p><img src="bilder/symbol_512.png" width="128" height="128" alt="App-Symbol"> </p>
+<div class="galerie"><img src="bilder/spiel_de_1.jpg" width="180" height="390" alt="Karte von Nord- und Ostsee" loading="lazy"><img src="bilder/spiel_de_2.jpg" width="180" height="390" alt="Markt in Lübeck" loading="lazy"><img src="bilder/spiel_de_3.jpg" width="180" height="390" alt="Wismar tritt der Hanse bei" loading="lazy"><img src="bilder/spiel_de_4.jpg" width="180" height="390" alt="Angebot des Rivalen" loading="lazy"><img src="bilder/spiel_de_5.jpg" width="180" height="390" alt="Briefe im Kontor" loading="lazy"><img src="bilder/spiel_de_6.jpg" width="180" height="390" alt="Zwei Koggen auf See" loading="lazy"></div>
+<p><a href="bilder/kogge-und-kontor-presse.zip">Alle Bilder herunterladen (ZIP, ca. 6,5 MB)</a>: App-Symbol, Titelbild und Screenshots in Deutsch und Englisch.
+Die Bilder dürfen für Berichte über das Spiel frei verwendet werden.</p>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:development@data-fux.de">development@data-fux.de</a> · <a href="https://discord.gg/s8jj3GUyj5">Discord</a><br>
+Codes für die Vollversion zum Testen auf Anfrage, sobald das Spiel bei Google Play erscheint.</p>
+''')
+seite("en/press.html", "en", "Press", f'''
+<h1>Press kit: Kogge &amp; Kontor</h1>
+<table class="fakten">
+<tr><th>Game</th><td>Kogge &amp; Kontor</td></tr>
+<tr><th>Genre</th><td>Turn-based trading simulation set in the age of the Hanseatic League</td></tr>
+<tr><th>Platform</th><td>Android (Google Play)</td></tr>
+<tr><th>Languages</th><td>English, German</td></tr>
+<tr><th>Price</th><td>Free to play (Era 1); full version as a one-time purchase</td></tr>
+<tr><th>Release</th><td>in development, closed test in early 2027</td></tr>
+<tr><th>Developer</th><td>{FIRMA}, Wismar, Germany</td></tr>
+</table>
+<h2>In short</h2>
+<p>Kogge &amp; Kontor is a trading sim for phones: buy goods cheaply, ship them across the North Sea and the Baltic in your cog,
+sell at a profit and restore an indebted Lübeck trading house over generations. It plays offline, has no premium currency
+or loot boxes, and tells its story in letters.</p>
+<h2>Images</h2>
+<p><img src="../bilder/symbol_512.png" width="128" height="128" alt="App icon"> </p>
+<div class="galerie"><img src="../bilder/spiel_en_1.jpg" width="180" height="390" alt="Map of the North Sea and the Baltic" loading="lazy"><img src="../bilder/spiel_en_2.jpg" width="180" height="390" alt="Market in Lübeck" loading="lazy"><img src="../bilder/spiel_en_3.jpg" width="180" height="390" alt="Wismar joins the Hanse" loading="lazy"><img src="../bilder/spiel_en_4.jpg" width="180" height="390" alt="An offer from the rival" loading="lazy"><img src="../bilder/spiel_en_5.jpg" width="180" height="390" alt="Letters in the counting house" loading="lazy"><img src="../bilder/spiel_en_6.jpg" width="180" height="390" alt="Two cogs at sea" loading="lazy"></div>
+<p><a href="../bilder/kogge-und-kontor-presse.zip">Download all images (ZIP, about 6.5 MB)</a>: app icon, feature graphic and screenshots in English and German.
+You may use them freely for coverage of the game.</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:development@data-fux.de">development@data-fux.de</a> · <a href="https://discord.gg/s8jj3GUyj5">Discord</a><br>
+Full-version codes for review on request once the game is on Google Play.</p>
+''')
 print("fertig")
