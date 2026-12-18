@@ -235,8 +235,9 @@ HILFE_DE = [
     ("Wie wird mein Spiel gespeichert?",
      "Automatisch nach jeder Aktion und wenn du die App verlässt. Du musst nichts tun."),
     ("Was passiert mit meinem Spielstand bei einem neuen Handy oder nach dem Deinstallieren?",
-     "Der Spielstand liegt nur auf deinem Gerät. Wenn du die App deinstallierst oder die App-Daten löschst, ist er weg. "
-     "Eine Übertragung auf ein neues Handy gibt es derzeit noch nicht."),
+     "Android sichert deinen Spielstand automatisch in deinem Google-Konto, wenn die Gerätesicherung eingeschaltet ist "
+     "(Einstellungen → Google → Sicherung). Auf einem neuen Handy oder nach dem Neuinstallieren wird er dann zurückgespielt. "
+     "Die Sicherung läuft etwa einmal am Tag, meist nachts im WLAN; die letzten Stunden können also fehlen. Ohne Gerätesicherung ist der Spielstand nach dem Deinstallieren weg."),
     ("Ich habe die Vollversion gekauft. Wie bekomme ich sie auf einem neuen Gerät?",
      "Der Kauf ist an dein Google-Konto gebunden. Melde dich bei Google Play mit demselben Konto an und installiere das Spiel; die Vollversion wird dann wieder freigeschaltet. "
      "Wenn das nicht klappt, schreib uns mit dem Datum des Kaufs (ohne Zahlungsdaten)."),
@@ -273,8 +274,9 @@ HILFE_EN = [
     ("How is my game saved?",
      "Automatically after every action and when you leave the app. You don't have to do anything."),
     ("What happens to my save on a new phone or after uninstalling?",
-     "Your save is stored only on your device. If you uninstall the app or clear its data, it is gone. "
-     "Moving a save to a new phone is not possible yet."),
+     "Android backs up your save to your Google account automatically if device backup is turned on "
+     "(Settings → Google → Backup). On a new phone or after reinstalling, it is restored. "
+     "Backups run about once a day, usually at night on Wi-Fi, so the last few hours may be missing. Without device backup, the save is gone after uninstalling."),
     ("I bought the full version. How do I get it on a new device?",
      "The purchase is tied to your Google account. Sign in to Google Play with the same account and install the game; the full version is unlocked again. "
      "If that doesn't work, email us with the date of purchase (no payment details)."),
