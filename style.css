@@ -7,9 +7,12 @@ header a, footer a { color: #f3ead6; }
 a { color: #7a3b12; }
 h1, h2, h3 { line-height: 1.25; }
 .platzhalter { background: #ffe08a; padding: 0 4px; }
-nav a { margin-right: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 small { color: #5a4a38; }
 .breit { max-width: 100%; height: auto; border-radius: 8px; }
 .galerie { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .galerie img { width: 31%; height: auto; border-radius: 8px; border: 1px solid #8b6b4a; }
 .fakten th { text-align: left; padding: 4px 16px 4px 0; vertical-align: top; }
+.fragen details { border-bottom: 1px solid #c9b48f; padding: 10px 0; }
+.fragen summary { cursor: pointer; font-weight: bold; min-height: 48px; display: flex; align-items: center; }
+.fragen details p { margin: 6px 0 4px; }
