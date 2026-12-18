@@ -5,7 +5,7 @@ P = lambda t: f'<span class="platzhalter">[{t}]</span>'
 
 FIRMA = "SeeeK-Automation UG (haftungsbeschränkt)"
 ADR = "Poeler Str. 41<br>23970 Wismar<br>Deutschland"
-STAND = "16. Dezember 2026"
+STAND = "18. Dezember 2026"
 
 def seite(pfad, lang, titel, inhalt):
     """Schreibt eine HTML-Seite mit Kopf, Navigation und Fuß in der jeweiligen Sprache."""
@@ -161,20 +161,30 @@ Wenn Sie dem Server beitreten, verarbeitet die Discord Inc. Ihre Daten nach ihre
 Wir sehen dort Ihren Benutzernamen, Ihr Profilbild und Ihre Nachrichten im Server und nutzen sie nur für den Austausch über das Spiel,
 etwa um Fehlermeldungen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an Kontakt mit den Spielern). Nachrichten können Sie selbst löschen.</p>
 
-<h2>7. Ihre Rechte</h2>
+<h2>7. Teilnahme am Test</h2>
+<p>Vor der Veröffentlichung testen wir die App in einem geschlossenen Test über Google Play. Wenn Sie teilnehmen, verarbeiten wir dafür
+die E-Mail-Adresse Ihres Google-Kontos: entweder, weil wir sie auf Ihren Wunsch in die Testerliste der Play Console eintragen, oder weil Sie
+unserer Google-Gruppe für Tester beitreten (als Inhaber sehen wir dort die Adressen der Mitglieder). Für Rückmeldungen nutzen wir Google Formulare;
+wir fragen dort keine Namen oder Kontaktdaten ab, sondern nur eine Testernummer oder ein selbst gewähltes Kürzel. Google Formulare, Google Groups
+und die Play Console werden von Google bereitgestellt (Google Ireland Limited bzw. Google LLC, USA; Google LLC ist nach dem EU-US Data Privacy Framework
+zertifiziert, Art. 45 DSGVO). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Teilnahme am Test auf Ihren Wunsch). Sie können jederzeit austreten:
+Gruppe verlassen bzw. uns per E-Mail um Entfernung bitten. Testerlisten und die Gruppe löschen wir spätestens drei Monate nach Ende des Tests;
+die Antworten aus den Formularen werten wir ohne Personenbezug aus.</p>
+
+<h2>8. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18),
 Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21).
 Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), etwa bei der Behörde Ihres Wohnorts
 oder der für unseren Sitz zuständigen Behörde.</p>
 
-<h2>8. Änderungen</h2>
+<h2>9. Änderungen</h2>
 <p>Sollte die App künftig Werbung oder Käufe innerhalb der App enthalten, passen wir diese Erklärung vor dem entsprechenden Update an.</p>
 '''
 seite("datenschutz.html", "de", "Datenschutz", DS_DE)
 
 DS_EN = f'''
 <h1>Privacy policy</h1>
-<p><small>Last updated: 16 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
+<p><small>Last updated: 18 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
 
 <h2>1. Controller</h2>
 <p>{FIRMA}<br>{ADR.replace("Deutschland","Germany")}<br>Email: development@data-fux.de</p>
@@ -212,13 +222,22 @@ If you join the server, Discord Inc. processes your data under its own <a href="
 There we see your username, profile picture and your messages on the server, and use them only to talk about the game,
 for example to answer bug reports (Art. 6(1)(f) GDPR, legitimate interest in contact with players). You can delete your messages yourself.</p>
 
-<h2>7. Your rights</h2>
+<h2>7. Taking part in the test</h2>
+<p>Before release we test the app in a closed test on Google Play. If you take part, we process the email address of your Google account for this:
+either because we add it to the tester list in the Play Console at your request, or because you join our Google Group for testers
+(as the group owner we can see members' addresses). For feedback we use Google Forms; we do not ask for names or contact details there,
+only for a tester number or a nickname you choose. Google Forms, Google Groups and the Play Console are provided by Google
+(Google Ireland Limited or Google LLC, USA; Google LLC is certified under the EU-U.S. Data Privacy Framework, Art. 45 GDPR).
+The legal basis is Art. 6(1)(b) GDPR (taking part in the test at your request). You can leave at any time: leave the group or ask us by email to remove you.
+We delete tester lists and the group no later than three months after the test ends; we evaluate form answers without reference to individuals.</p>
+
+<h2>8. Your rights</h2>
 <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18),
 data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21).
 You may also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example in your place of residence
 or the authority responsible for our registered office.</p>
 
-<h2>8. Changes</h2>
+<h2>9. Changes</h2>
 <p>If the app includes ads or in-app purchases in the future, we will update this policy before releasing that update.</p>
 <p><small>The German version is legally binding.</small></p>
 '''
