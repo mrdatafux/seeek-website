@@ -11,10 +11,10 @@ def seite(pfad, lang, titel, inhalt):
     """Schreibt eine HTML-Seite mit Kopf, Navigation und Fuß in der jeweiligen Sprache."""
     tiefe = "../" if pfad.startswith("en/") else ""
     if lang == "de":
-        nav = f'<a href="{tiefe}index.html">Start</a><a href="{tiefe}presse.html">Presse</a><a href="{tiefe}impressum.html">Impressum</a><a href="{tiefe}datenschutz.html">Datenschutz</a><a href="{tiefe}en/index.html">English</a>'
+        nav = f'<a href="{tiefe}index.html">Start</a><a href="{tiefe}hilfe.html">Hilfe</a><a href="{tiefe}presse.html">Presse</a><a href="{tiefe}impressum.html">Impressum</a><a href="{tiefe}datenschutz.html">Datenschutz</a><a href="{tiefe}en/index.html">English</a>'
         fuss = f'<a href="{tiefe}impressum.html">Impressum</a> · <a href="{tiefe}datenschutz.html">Datenschutz</a>'
     else:
-        nav = f'<a href="{tiefe}en/index.html">Home</a><a href="{tiefe}en/press.html">Press</a><a href="{tiefe}en/legal-notice.html">Legal notice</a><a href="{tiefe}en/privacy.html">Privacy</a><a href="{tiefe}index.html">Deutsch</a>'
+        nav = f'<a href="{tiefe}en/index.html">Home</a><a href="{tiefe}en/help.html">Help</a><a href="{tiefe}en/press.html">Press</a><a href="{tiefe}en/legal-notice.html">Legal notice</a><a href="{tiefe}en/privacy.html">Privacy</a><a href="{tiefe}index.html">Deutsch</a>'
         fuss = f'<a href="{tiefe}en/legal-notice.html">Legal notice</a> · <a href="{tiefe}en/privacy.html">Privacy</a>'
     html = f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -217,6 +217,105 @@ or the authority responsible for our registered office.</p>
 <p><small>The German version is legally binding.</small></p>
 '''
 seite("en/privacy.html", "en", "Privacy policy", DS_EN)
+
+# ---------- Hilfe (FAQ) ----------
+def fragen(liste):
+    """Fragen und Antworten als aufklappbare Abschnitte (reines HTML, keine Skripte)."""
+    return '\n'.join(f'<details><summary>{f}</summary>\n<p>{a}</p>\n</details>' for f, a in liste)
+
+HILFE_DE = [
+    ("Was kostet das Spiel?",
+     "Die erste Epoche ist kostenlos spielbar. Die Vollversion ist ein einmaliger Kauf über Google Play und schaltet die weiteren Epochen frei. "
+     "Es gibt keine Spielwährung, keine Lootboxen und kein Abo. Den Preis zeigt Google Play an."),
+    ("Gibt es Werbung?",
+     "Nur wenn du sie willst: An einigen Stellen kannst du dir freiwillig ein kurzes Video ansehen und bekommst dafür einen Bonus. "
+     "Ein Video läuft nur, wenn du auf den Knopf tippst, nie mitten im Spiel."),
+    ("Brauche ich eine Internetverbindung?",
+     "Nein. Das Spiel läuft komplett offline. Nur die Bonus-Videos und der Kauf der Vollversion brauchen eine Verbindung; ohne Internet sind diese Knöpfe ausgegraut."),
+    ("Wie wird mein Spiel gespeichert?",
+     "Automatisch nach jeder Aktion und wenn du die App verlässt. Du musst nichts tun."),
+    ("Was passiert mit meinem Spielstand bei einem neuen Handy oder nach dem Deinstallieren?",
+     "Der Spielstand liegt nur auf deinem Gerät. Wenn du die App deinstallierst oder die App-Daten löschst, ist er weg. "
+     "Eine Übertragung auf ein neues Handy gibt es derzeit noch nicht."),
+    ("Ich habe die Vollversion gekauft. Wie bekomme ich sie auf einem neuen Gerät?",
+     "Der Kauf ist an dein Google-Konto gebunden. Melde dich bei Google Play mit demselben Konto an und installiere das Spiel; die Vollversion wird dann wieder freigeschaltet. "
+     "Wenn das nicht klappt, schreib uns mit dem Datum des Kaufs (ohne Zahlungsdaten)."),
+    ("Wie stelle ich die Sprache um?",
+     "Im Menü (oben rechts) auf „English“ tippen. Im englischen Spiel heißt der Punkt „Deutsch“."),
+    ("Die Schrift ist mir zu klein.",
+     "Im Menü „Große Schrift“ einschalten. Das Spiel wird dann mit größeren Texten und Knöpfen neu aufgebaut."),
+    ("Ich weiß nicht weiter. Wo gibt es Hilfe im Spiel?",
+     "Im Menü findest du „Erste Fahrt mit Johann“ (die geführte erste Reise), „Johanns Tipps“ und „Hinweise anzeigen“. "
+     "Fragen kannst du auch auf unserem <a href=\"https://discord.gg/s8jj3GUyj5\">Discord-Server</a> stellen."),
+    ("Wie schalte ich Geräusche oder Musik aus?",
+     "Im Menü „Geräusche“ oder „Musik“ antippen. Der Haken zeigt, was an ist."),
+    ("Wie fange ich ein neues Spiel an?",
+     "Im Menü „Neues Spiel“ wählen. Achtung: Dein aktuelles Spiel wird dabei gelöscht; das Spiel fragt vorher nach."),
+    ("Ich habe einen Fehler gefunden.",
+     "Im Menü „Fehler melden“ antippen. Es öffnet sich deine E-Mail-App mit Spielversion, Android-Version und Gerät schon eingetragen; "
+     "beschreib kurz, was passiert ist. Oder schreib direkt an <a href=\"mailto:development@data-fux.de\">development@data-fux.de</a>."),
+    ("Wie bekomme ich mein Geld zurück?",
+     "Erstattungen laufen über Google Play. Google erklärt das auf der Seite "
+     "<a href=\"https://support.google.com/googleplay/answer/2479637?hl=de\">Erstattungen bei Google Play</a>. "
+     "Du kannst uns auch direkt schreiben, wir helfen gern."),
+    ("Welche Daten sammelt das Spiel?",
+     "Das steht in unserer <a href=\"datenschutz.html\">Datenschutzerklärung</a>."),
+]
+HILFE_EN = [
+    ("How much does the game cost?",
+     "The first era is free to play. The full version is a one-time purchase on Google Play and unlocks the later eras. "
+     "There is no premium currency, no loot boxes and no subscription. Google Play shows the price."),
+    ("Are there ads?",
+     "Only if you want them: in a few places you can choose to watch a short video for a bonus. "
+     "A video only plays when you tap the button, never in the middle of the game."),
+    ("Do I need an internet connection?",
+     "No. The game plays fully offline. Only the bonus videos and buying the full version need a connection; without internet those buttons are greyed out."),
+    ("How is my game saved?",
+     "Automatically after every action and when you leave the app. You don't have to do anything."),
+    ("What happens to my save on a new phone or after uninstalling?",
+     "Your save is stored only on your device. If you uninstall the app or clear its data, it is gone. "
+     "Moving a save to a new phone is not possible yet."),
+    ("I bought the full version. How do I get it on a new device?",
+     "The purchase is tied to your Google account. Sign in to Google Play with the same account and install the game; the full version is unlocked again. "
+     "If that doesn't work, email us with the date of purchase (no payment details)."),
+    ("How do I change the language?",
+     "Open the menu (top right) and tap “Deutsch”. In the German game the item is called “English”."),
+    ("The text is too small.",
+     "Turn on “Large text” in the menu. The game rebuilds its screens with bigger text and buttons."),
+    ("I'm stuck. Where can I get help in the game?",
+     "The menu has “First voyage with Johann” (the guided first trip), “Johann's tips” and “Show hints”. "
+     "You can also ask on our <a href=\"https://discord.gg/s8jj3GUyj5\">Discord server</a>."),
+    ("How do I turn off sound or music?",
+     "Tap “Sound effects” or “Music” in the menu. The tick shows what is on."),
+    ("How do I start a new game?",
+     "Choose “New game” in the menu. Note: this deletes your current game; the game asks first."),
+    ("I found a bug.",
+     "Tap “Report a bug” in the menu. Your email app opens with the game version, Android version and device already filled in; "
+     "just describe briefly what happened. Or email <a href=\"mailto:development@data-fux.de\">development@data-fux.de</a> directly."),
+    ("How do I get a refund?",
+     "Refunds are handled by Google Play. Google explains how on its page "
+     "<a href=\"https://support.google.com/googleplay/answer/2479637?hl=en\">Google Play refunds</a>. "
+     "You can also email us, we are happy to help."),
+    ("What data does the game collect?",
+     "See our <a href=\"privacy.html\">privacy policy</a>."),
+]
+
+seite("hilfe.html", "de", "Hilfe", f'''
+<h1>Hilfe zu Kogge &amp; Kontor</h1>
+<p>Antworten auf häufige Fragen. Deine Frage ist nicht dabei? Schreib an <a href="mailto:development@data-fux.de">development@data-fux.de</a>
+oder frag auf unserem <a href="https://discord.gg/s8jj3GUyj5">Discord-Server</a>. Wir antworten in der Regel innerhalb von zwei Werktagen.</p>
+<div class="fragen">
+{fragen(HILFE_DE)}
+</div>
+''')
+seite("en/help.html", "en", "Help", f'''
+<h1>Help for Kogge &amp; Kontor</h1>
+<p>Answers to common questions. Can't find yours? Email <a href="mailto:development@data-fux.de">development@data-fux.de</a>
+or ask on our <a href="https://discord.gg/s8jj3GUyj5">Discord server</a>. We usually reply within two working days.</p>
+<div class="fragen">
+{fragen(HILFE_EN)}
+</div>
+''')
 
 # ---------- Presse ----------
 seite("presse.html", "de", "Presse", f'''
