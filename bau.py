@@ -131,7 +131,10 @@ DS_DE = f'''
 <h2>2. Die App „Kogge &amp; Kontor“</h2>
 <p><strong>Die App erhebt keine personenbezogenen Daten.</strong> Sie hat keine Internet-Berechtigung, enthält keine Werbung,
 keine Analyse- oder Tracking-Werkzeuge und kein Benutzerkonto. Der Spielstand, der gewählte Familienname und die Einstellungen
-(z. B. Sprache) werden nur auf Ihrem Gerät gespeichert und nicht an uns oder Dritte übertragen. Beim Deinstallieren der App werden sie gelöscht.</p>
+(z. B. Sprache) werden auf Ihrem Gerät gespeichert und nicht an uns übertragen.</p>
+<p><strong>Android-Sicherung:</strong> Ist auf Ihrem Gerät die Google-Sicherung eingeschaltet, sichert Android diese Daten automatisch und verschlüsselt
+in Ihrem Google-Konto (Google Drive, zählt nicht zu Ihrem Speicherplatz) und stellt sie bei einer Neuinstallation oder auf einem neuen Gerät wieder her.
+Das übernimmt Google als eigener Verantwortlicher; wir haben darauf keinen Zugriff. Sie können die Sicherung in den Android-Einstellungen abschalten.</p>
 
 <h2>3. Google Play</h2>
 <p>Die App wird über Google Play vertrieben. Für Download, Updates und gegebenenfalls Käufe verarbeitet Google Ireland Limited Daten
@@ -179,7 +182,10 @@ DS_EN = f'''
 <h2>2. The app “Kogge &amp; Kontor”</h2>
 <p><strong>The app does not collect any personal data.</strong> It has no internet permission, contains no ads,
 no analytics or tracking tools and no user account. Your saved game, the family name you choose and your settings
-(e.g. language) are stored only on your device and are not transmitted to us or to third parties. They are deleted when you uninstall the app.</p>
+(e.g. language) are stored on your device and are not transmitted to us.</p>
+<p><strong>Android backup:</strong> If Google backup is turned on for your device, Android automatically backs up this data, encrypted,
+to your Google account (Google Drive, not counted against your storage) and restores it when you reinstall the app or set up a new device.
+Google does this as an independent controller; we have no access to it. You can turn backup off in your Android settings.</p>
 
 <h2>3. Google Play</h2>
 <p>The app is distributed through Google Play. For downloads, updates and any purchases, Google Ireland Limited processes data
