@@ -5,7 +5,7 @@ P = lambda t: f'<span class="platzhalter">[{t}]</span>'
 
 FIRMA = "SeeeK-Automation UG (haftungsbeschränkt)"
 ADR = "Poeler Str. 41<br>23970 Wismar<br>Deutschland"
-STAND = "18. Dezember 2026"
+STAND = "30. Dezember 2026"
 
 def seite(pfad, lang, titel, inhalt):
     """Schreibt eine HTML-Seite mit Kopf, Navigation und Fuß in der jeweiligen Sprache."""
@@ -129,12 +129,18 @@ DS_DE = f'''
 <p>{FIRMA}<br>{ADR}<br>E-Mail: development@data-fux.de</p>
 
 <h2>2. Die App „Kogge &amp; Kontor“</h2>
-<p><strong>Die App erhebt keine personenbezogenen Daten.</strong> Sie hat keine Internet-Berechtigung, enthält keine Werbung,
+<p><strong>Die App erhebt keine personenbezogenen Daten.</strong> Sie enthält keine Werbung,
 keine Analyse- oder Tracking-Werkzeuge und kein Benutzerkonto. Der Spielstand, der gewählte Familienname und die Einstellungen
 (z. B. Sprache) werden auf Ihrem Gerät gespeichert und nicht an uns übertragen.</p>
 <p><strong>Android-Sicherung:</strong> Ist auf Ihrem Gerät die Google-Sicherung eingeschaltet, sichert Android diese Daten automatisch und verschlüsselt
 in Ihrem Google-Konto (Google Drive, zählt nicht zu Ihrem Speicherplatz) und stellt sie bei einer Neuinstallation oder auf einem neuen Gerät wieder her.
 Das übernimmt Google als eigener Verantwortlicher; wir haben darauf keinen Zugriff. Sie können die Sicherung in den Android-Einstellungen abschalten.</p>
+<p><strong>Kauf der Vollversion (ab Version 0.21):</strong> Für den Kauf enthält die App die Kauf-Schnittstelle von Google Play
+(Google Play Billing Library) und dafür eine Internet-Berechtigung. Frühere Versionen haben keine Internet-Berechtigung.
+Die App fragt beim Start bei Google Play ab, ob die Vollversion mit Ihrem Google-Konto gekauft wurde, und speichert das Ergebnis
+auf Ihrem Gerät; an uns überträgt sie nichts. Die Zahlung wickelt Google in eigener Verantwortung ab, Ihre Zahlungsdaten sehen wir nicht.
+Google stellt uns Angaben zur Bestellung bereit (z. B. Bestellnummer, Zeitpunkt, Preis und Land). Wir nutzen sie für Abrechnung,
+Rückfragen und Erstattungen (Art. 6 Abs. 1 lit. b DSGVO) und bewahren sie auf, soweit das Steuerrecht es verlangt (Art. 6 Abs. 1 lit. c DSGVO).</p>
 
 <h2>3. Google Play</h2>
 <p>Die App wird über Google Play vertrieben. Für Download, Updates und gegebenenfalls Käufe verarbeitet Google Ireland Limited Daten
@@ -178,24 +184,30 @@ Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (A
 oder der für unseren Sitz zuständigen Behörde.</p>
 
 <h2>9. Änderungen</h2>
-<p>Sollte die App künftig Werbung oder Käufe innerhalb der App enthalten, passen wir diese Erklärung vor dem entsprechenden Update an.</p>
+<p>Sollte die App künftig Werbung enthalten, passen wir diese Erklärung vor dem entsprechenden Update an.</p>
 '''
 seite("datenschutz.html", "de", "Datenschutz", DS_DE)
 
 DS_EN = f'''
 <h1>Privacy policy</h1>
-<p><small>Last updated: 18 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
+<p><small>Last updated: 30 December 2026. Applies to the website app.seeek-automation.de and the Android app “Kogge &amp; Kontor”.</small></p>
 
 <h2>1. Controller</h2>
 <p>{FIRMA}<br>{ADR.replace("Deutschland","Germany")}<br>Email: development@data-fux.de</p>
 
 <h2>2. The app “Kogge &amp; Kontor”</h2>
-<p><strong>The app does not collect any personal data.</strong> It has no internet permission, contains no ads,
+<p><strong>The app does not collect any personal data.</strong> It contains no ads,
 no analytics or tracking tools and no user account. Your saved game, the family name you choose and your settings
 (e.g. language) are stored on your device and are not transmitted to us.</p>
 <p><strong>Android backup:</strong> If Google backup is turned on for your device, Android automatically backs up this data, encrypted,
 to your Google account (Google Drive, not counted against your storage) and restores it when you reinstall the app or set up a new device.
 Google does this as an independent controller; we have no access to it. You can turn backup off in your Android settings.</p>
+<p><strong>Buying the full version (from version 0.21):</strong> For the purchase, the app includes the Google Play purchase interface
+(Google Play Billing Library) and therefore has an internet permission. Earlier versions have no internet permission.
+When it starts, the app asks Google Play whether the full version was bought with your Google account and stores the result
+on your device; it sends nothing to us. Google processes the payment as an independent controller, and we do not see your payment details.
+Google provides us with order information (e.g. order number, time, price and country). We use it for accounting,
+enquiries and refunds (Art. 6(1)(b) GDPR) and keep it for as long as tax law requires (Art. 6(1)(c) GDPR).</p>
 
 <h2>3. Google Play</h2>
 <p>The app is distributed through Google Play. For downloads, updates and any purchases, Google Ireland Limited processes data
@@ -238,7 +250,7 @@ You may also lodge a complaint with a data protection supervisory authority (Art
 or the authority responsible for our registered office.</p>
 
 <h2>9. Changes</h2>
-<p>If the app includes ads or in-app purchases in the future, we will update this policy before releasing that update.</p>
+<p>If the app includes ads in the future, we will update this policy before releasing that update.</p>
 <p><small>The German version is legally binding.</small></p>
 '''
 seite("en/privacy.html", "en", "Privacy policy", DS_EN)
